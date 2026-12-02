@@ -6,21 +6,21 @@ namespace OmniReserve.Domain.Entities;
 public class User
 {
     public Guid Id { get; private set; }
-    public string Name { get; private set; }
+    public string FirstName { get; private set; }
+    public string LastName { get; private set; }
+    public string Name => $"{FirstName} {LastName}".Trim();
     public EmailAddress Email { get; private set; }
     public string PasswordHash { get; private set; }
-    
-    // Nueva propiedad de rol
     public string Role { get; private set; }
 
-    public User(string name, EmailAddress email, string passwordHash)
+    public User(string firstName, string lastName, EmailAddress email, string passwordHash, string? role = null)
     {
         Id = Guid.NewGuid();
-        Name = name;
+        FirstName = firstName;
+        LastName = lastName;
         Email = email;
         PasswordHash = passwordHash;
-        
-        Role = Roles.Client;
+        Role = string.IsNullOrWhiteSpace(role) ? Roles.Client : role;
     }
 
     public void PromoteToAdmin()
