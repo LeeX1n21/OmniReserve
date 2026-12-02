@@ -1,0 +1,7 @@
+services:
+  redis:
+    container_name: omnireserve-redis
+    image: redis:alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"

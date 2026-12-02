@@ -32,5 +32,3 @@ public class CreateReservationCommandHandler : IRequestHandler<CreateReservation
         return reservation.Id;
     }
 }
-
-//NOTA
