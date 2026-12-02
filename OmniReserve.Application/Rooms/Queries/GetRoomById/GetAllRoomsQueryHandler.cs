@@ -18,3 +18,25 @@ public class GetAllRoomsQueryHandler : IRequestHandler<GetAllRoomsQuery, List<Ro
         _cache = cache;
     }
 
+    public async Task<List<Room>> Handle(GetAllRoomsQuery request, CancellationToken cancellationToken)
+    {
+        var cachedData = await _cache.GetStringAsync(CACHE_KEY, cancellationToken);
+
+        if (!string.IsNullOrEmpty(cachedData))
+        {
+            return JsonSerializer.Deserialize<List<Room>>(cachedData)!;
+        }
+
+        var rooms = await _roomRepository.GetAllAsync(cancellationToken);
+
+        var cacheOptions = new DistributedCacheEntryOptions
+        {
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5)
+        };
+
+        var serializedRooms = JsonSerializer.Serialize(rooms);
+        await _cache.SetStringAsync(CACHE_KEY, serializedRooms, cacheOptions, cancellationToken);
+
+        return rooms;
+    }
+}
