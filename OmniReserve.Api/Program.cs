@@ -71,7 +71,8 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
+app.MapControllers().RequireRateLimiting("GlobalLimit");
 
 app.Run();
+
 public partial class Program { }
